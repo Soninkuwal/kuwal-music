@@ -6,27 +6,25 @@
   <title>Kuwal Music :- Now Playing</title>
   <link rel="shortcut icon" href="logo.png">
   
-<!-- SEO & Google Search Meta Tags -->
-<title>Kuwal Music - Listen to Free Music, Hits & Songs Online</title>
-<meta name="description" content="Kuwal Music par suniye latest trending songs, top artists, romantic tracks aur fresh hits. Enjoy uninterrupted streaming and online music player.">
-<meta name="keywords" content="Kuwal Music, free songs, online music player, hindi songs, trending music, top artists">
-<meta name="author" content="Kuwal Music">
-<meta name="robots" content="index, follow">
+  <!-- SEO & Google Search Meta Tags -->
+  <meta name="description" content="Kuwal Music par suniye latest trending songs, top artists, romantic tracks aur fresh hits. Enjoy uninterrupted streaming and online music player.">
+  <meta name="keywords" content="Kuwal Music, free songs, online music player, hindi songs, trending music, top artists">
+  <meta name="author" content="Kuwal Music">
+  <meta name="robots" content="index, follow">
 
-<!-- Open Graph (Facebook, WhatsApp, Telegram Link Preview) -->
-<meta property="og:type" content="music.song">
-<meta property="og:site_name" content="Kuwal Music">
-<meta property="og:title" content="Kuwal Music - Free Music Streaming">
-<meta property="og:description" content="Stream the best songs, trending hits, and music playlists online.">
-<meta property="og:image" content="logo.png">
-<meta property="og:url" content="https://kuwal-music.pages.dev/">
+  <!-- Open Graph -->
+  <meta property="og:type" content="music.song">
+  <meta property="og:site_name" content="Kuwal Music">
+  <meta property="og:title" content="Kuwal Music - Free Music Streaming">
+  <meta property="og:description" content="Stream the best songs, trending hits, and music playlists online.">
+  <meta property="og:image" content="logo.png">
+  <meta property="og:url" content="https://kuwal-music.pages.dev/">
 
-<!-- Twitter Card -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Kuwal Music - Free Online Songs">
-<meta name="twitter:description" content="Stream and play top songs seamlessly.">
-<meta name="twitter:image" content="logo.png">
-
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kuwal Music - Free Online Songs">
+  <meta name="twitter:description" content="Stream and play top songs seamlessly.">
+  <meta name="twitter:image" content="logo.png">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
@@ -56,7 +54,6 @@
       cursor: pointer; display: flex; align-items: center; gap: 5px; z-index: 5;
     }
 
-    /* Auto Subtitles / Lyrics Container */
     .lyrics-container {
       background: var(--card-bg); border-radius: 12px; padding: 14px;
       margin: 10px auto; width: 100%; max-width: 380px; max-height: 95px;
@@ -89,7 +86,6 @@
       font-size: 1.6rem; cursor: pointer; border: none;
     }
 
-    /* Bottom Sheets & Dialogs */
     .menu-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; align-items: flex-end; z-index: 999; }
     .menu-content { background: #1e293b; width: 100%; border-radius: 20px 20px 0 0; padding: 20px; max-height: 80vh; overflow-y: auto; color:#fff; }
     .menu-item { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid #334155; font-weight: 500; cursor: pointer; }
@@ -122,36 +118,15 @@
     .btn-cancel { background: #475569; color: #fff; }
     .btn-confirm { background: var(--primary); color: #fff; }
     
-    
-.kuwal-music-text {
-    font-size: 25px;
-    font-weight: 900;
-    font-family: 'Poppins', sans-serif;
-
-    background: linear-gradient(
-        90deg,
-        #ff1744,
-        #ff9100,
-        #ff1744
-    );
-
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-
-    letter-spacing: 0.5px;
-    white-space: nowrap;
-
-    filter: drop-shadow(0 2px 5px rgba(255, 23, 68, 0.2));
-}
-
-@media (max-width: 480px) {
     .kuwal-music-text {
-        font-size: 22px;
+      font-size: 25px; font-weight: 900; font-family: 'Poppins', sans-serif;
+      background: linear-gradient(90deg, #ff1744, #ff9100, #ff1744);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+      letter-spacing: 0.5px; white-space: nowrap; filter: drop-shadow(0 2px 5px rgba(255, 23, 68, 0.2));
     }
-}
-
-    
+    @media (max-width: 480px) {
+      .kuwal-music-text { font-size: 22px; }
+    }
   </style>
 </head>
 <body>
@@ -183,7 +158,6 @@
     </div>
   </div>
 
-  <!-- Lyrics / Auto Subtitles Box -->
   <div class="lyrics-container" id="lyricsBox">
     <div class="lyrics-header">
       <span>Auto Lyrics / Subtitles</span>
@@ -239,25 +213,22 @@
   </div>
 
   <script src="https://www.youtube.com/iframe_api"></script>
-  
-  
-<!-- Google Rich Snippet (Schema.org JSON-LD) -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "MusicWebSite",
-  "name": "Kuwal Music",
-  "url": "https://kuwal-music.pages.dev",
-  "description": "Kuwal Music provides high quality music streaming with trending hits and playlists.",
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": "https://kuwal-music.pages.dev/?search={search_term_string}",
-    "query-input": "required name=search_term_string"
-  }
-}
-</script>  
 
-  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MusicWebSite",
+    "name": "Kuwal Music",
+    "url": "https://kuwal-music.pages.dev",
+    "description": "Kuwal Music provides high quality music streaming with trending hits and playlists.",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://kuwal-music.pages.dev/?search={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>  
+
   <script>
     function showToast(message) {
       const toast = document.getElementById('customToast');
@@ -297,58 +268,46 @@
     };
 
     let activeLyrics = [];
-    
-    
-// Silent Audio Carrier for keeping Mobile OS Audio Thread alive
-const bgCarrier = new Audio("https://raw.githubusercontent.com/anars/blank-audio/master/500-milliseconds-of-silence.mp3");
-bgCarrier.loop = true;
 
-function setupPlayerMediaSession() {
-  if ('mediaSession' in navigator) {
-    navigator.mediaSession.metadata = new MediaMetadata({
-      title: currentSong.title || "Playing Track",
-      artist: currentSong.artist || "Kuwal Artist",
-      album: "Kuwal Music",
-      artwork: [
-        { src: `https://i.ytimg.com/vi/${currentSong.ytId}/hqdefault.jpg`, sizes: '512x512', type: 'image/jpeg' }
-      ]
-    });
+    const bgCarrier = new Audio("https://raw.githubusercontent.com/anars/blank-audio/master/500-milliseconds-of-silence.mp3");
+    bgCarrier.loop = true;
 
-    navigator.mediaSession.setActionHandler('play', () => {
-      if (ytPlayer) {
-        ytPlayer.playVideo();
+    function setupPlayerMediaSession() {
+      if ('mediaSession' in navigator) {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: currentSong.title || "Playing Track",
+          artist: currentSong.artist || "Kuwal Artist",
+          album: "Kuwal Music",
+          artwork: [
+            { src: `https://i.ytimg.com/vi/${currentSong.ytId}/hqdefault.jpg`, sizes: '512x512', type: 'image/jpeg' }
+          ]
+        });
+
+        navigator.mediaSession.setActionHandler('play', () => {
+          if (ytPlayer) { ytPlayer.playVideo(); bgCarrier.play().catch(()=>{}); }
+        });
+        navigator.mediaSession.setActionHandler('pause', () => {
+          if (ytPlayer) { ytPlayer.pauseVideo(); bgCarrier.pause(); }
+        });
+        navigator.mediaSession.setActionHandler('seekbackward', () => seekRelative(-10));
+        navigator.mediaSession.setActionHandler('seekforward', () => seekRelative(10));
+        navigator.mediaSession.setActionHandler('previoustrack', () => prevSong());
+        navigator.mediaSession.setActionHandler('nexttrack', () => nextSong());
+      }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (isPlaying && ytPlayer) {
         bgCarrier.play().catch(()=>{});
+        setTimeout(() => {
+          if (ytPlayer.getPlayerState && ytPlayer.getPlayerState() !== YT.PlayerState.PLAYING) {
+            ytPlayer.playVideo();
+          }
+        }, 250);
       }
     });
-    navigator.mediaSession.setActionHandler('pause', () => {
-      if (ytPlayer) {
-        ytPlayer.pauseVideo();
-        bgCarrier.pause();
-      }
-    });
-    navigator.mediaSession.setActionHandler('seekbackward', () => seekRelative(-10));
-    navigator.mediaSession.setActionHandler('seekforward', () => seekRelative(10));
-    navigator.mediaSession.setActionHandler('previoustrack', () => prevSong());
-    navigator.mediaSession.setActionHandler('nexttrack', () => nextSong());
-  }
-}
-
-// Screen lock aur app minimize hone par music resume rakhna
-document.addEventListener("visibilitychange", () => {
-  if (isPlaying && ytPlayer) {
-    bgCarrier.play().catch(()=>{});
-    setTimeout(() => {
-      if (ytPlayer.getPlayerState && ytPlayer.getPlayerState() !== YT.PlayerState.PLAYING) {
-        ytPlayer.playVideo();
-      }
-    }, 250);
-  }
-});
-
-    
 
     async function loadAutoMetadataAndLyrics() {
-      // Auto Title & Artist if missing
       if (!currentSong.title || !currentSong.artist) {
         try {
           const res = await fetch(`https://noembed.com/embed?url=https://www.youtube.com/watch?v=${currentSong.ytId}`);
@@ -365,7 +324,7 @@ document.addEventListener("visibilitychange", () => {
       document.getElementById('songArtist').innerText = currentSong.artist || "YouTube Artist";
       document.getElementById('trackThumb').src = `https://i.ytimg.com/vi/${currentSong.ytId}/hqdefault.jpg`;
 
-      // Auto Fetch Subtitles / Captions
+      setupPlayerMediaSession();
       fetchSubtitles(currentSong.ytId);
     }
 
@@ -376,15 +335,12 @@ document.addEventListener("visibilitychange", () => {
         { time: 15, text: `Artist: ${currentSong.artist || 'YouTube'}` }
       ];
       try {
-        // Checking for timed subtitles XML / JSON
         const subRes = await fetch(`https://subtitles-for-youtube.vercel.app/api/subtitles?id=${ytId}`);
         const data = await subRes.json();
         if (Array.isArray(data) && data.length > 0) {
           activeLyrics = data.map(d => ({ time: parseFloat(d.start), text: d.text }));
         }
-      } catch(e) {
-        // Fallback default synced timing
-      }
+      } catch(e) {}
       renderLyricsTrack();
     }
 
@@ -392,14 +348,12 @@ document.addEventListener("visibilitychange", () => {
       const track = document.getElementById('lyricsTrack');
       track.innerHTML = activeLyrics.map((l, i) => `<div class="lyric-line" id="lyric-${i}">${l.text}</div>`).join('');
     }
-    
-    
 
     function onYouTubeIframeAPIReady() {
       ytPlayer = new YT.Player('ytPlayerContainer', {
         height: '100%', width: '100%',
         videoId: currentSong.ytId,
-        playerVars: { 'autoplay': 1, 'playsinline': 0, 'controls': 0, 'rel': 0 },
+        playerVars: { 'autoplay': 1, 'playsinline': 1, 'controls': 0, 'rel': 0 },
         events: {
           'onReady': (e) => { e.target.unMute(); e.target.playVideo(); },
           'onStateChange': onPlayerStateChange
@@ -431,8 +385,6 @@ document.addEventListener("visibilitychange", () => {
       if (isPlaying) ytPlayer.pauseVideo();
       else ytPlayer.playVideo();
     }
-    
-    
 
     function nextSong() {
       if (!playlistQueue.length) return;
@@ -453,16 +405,7 @@ document.addEventListener("visibilitychange", () => {
       localStorage.setItem('currentSongIndex', currentIndex);
       loadAutoMetadataAndLyrics();
 
-
-
-setupPlayerMediaSession();
-if (isPlaying) {
-  bgCarrier.play().catch(() => {});
-}
-
-
-
-      
+      if (isPlaying) bgCarrier.play().catch(() => {});
       if (ytPlayer && ytPlayer.loadVideoById) {
         ytPlayer.loadVideoById(currentSong.ytId);
       }
@@ -567,9 +510,7 @@ if (isPlaying) {
     function addNewCustomSong() {
       openCustomDialog({
         title: 'Add YouTube Song',
-        inputs: [
-          { id: 'customSongUrl', placeholder: 'YouTube ID / URL' }
-        ],
+        inputs: [{ id: 'customSongUrl', placeholder: 'YouTube ID / URL' }],
         onConfirm: async ([ytUrl]) => {
           if (!ytUrl) return;
           const reg = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;

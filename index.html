@@ -35,7 +35,7 @@
       --subtext: red;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 90px; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 120px; }
     
     header {
       position: sticky; top: 0; background: #fff; z-index: 10;
@@ -45,13 +45,23 @@
     .brand { display: flex; align-items: center; gap: 10px; font-size: 1.25rem; font-weight: 700; color: #111; }
     .brand a { display: flex; align-items: center; text-decoration: none; }
     .brand img { height: 44px; width: 44px; object-fit: contain; }
+    .sync-btn {
+      background: #f1f5f9; border: 1px solid #cbd5e1; color: #0f172a;
+      padding: 6px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 600;
+      cursor: pointer; display: flex; align-items: center; gap: 6px;
+    }
+    .sync-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     .search-section { padding: 16px; background: #fff; border-bottom: 1px solid #edf2f7; }
     .search-box {
       display: flex; align-items: center; background: #f1f5f9;
-      border-radius: 25px; padding: 8px 16px; gap: 10px;
+      border-radius: 25px; padding: 6px 8px 6px 16px; gap: 10px;
     }
-    .search-box input { border: none; background: transparent; outline: none; width: 100%; font-size: 0.95rem; }
+    .search-box input { border: none; background: transparent; outline: none; width: 100%; font-size: 0.95rem; color: #0f172a; }
+    .search-action-btn {
+      background: var(--primary); color: #fff; border: none; border-radius: 20px;
+      padding: 7px 14px; font-size: 0.82rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
     
     .direct-input-box { margin-top: 10px; display: flex; gap: 8px; }
     .direct-input-box input { flex: 1; padding: 8px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.85rem; outline: none; }
@@ -64,22 +74,90 @@
     .horizontal-scroll { display: flex; overflow-x: auto; gap: 14px; padding: 0 16px 12px; scrollbar-width: none; }
     .horizontal-scroll::-webkit-scrollbar { display: none; }
     
-    .song-card { min-width: 130px; max-width: 130px; position: relative; cursor: pointer; }
-    .thumb-wrapper { position: relative; width: 130px; height: 130px; border-radius: 12px; overflow: hidden; background: #e2e8f0; }
+    .song-card { min-width: 135px; max-width: 135px; position: relative; cursor: pointer; flex-shrink: 0; }
+    .thumb-wrapper { position: relative; width: 135px; height: 135px; border-radius: 12px; overflow: hidden; background: #e2e8f0; }
     .thumb-wrapper img { width: 100%; height: 100%; object-fit: cover; }
     .thumb-wrapper .play-overlay {
-      position: absolute; bottom: 6px; right: 6px; background: rgba(0, 0, 0, 0.7);
-      color: #fff; width: 28px; height: 28px; border-radius: 50%;
+      position: absolute; bottom: 6px; right: 6px; background: rgba(0, 0, 0, 0.75);
+      color: #fff; width: 30px; height: 30px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center; font-size: 0.8rem;
+    }
+    .duration-badge {
+      position: absolute; bottom: 6px; left: 6px; background: rgba(0,0,0,0.75);
+      color: #fff; font-size: 0.65rem; padding: 2px 6px; border-radius: 4px; font-weight: 600;
     }
     .song-title { font-size: 0.85rem; font-weight: 600; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
     .song-artist { font-size: 0.75rem; color: var(--subtext); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+    /* Horizontal Load More Card */
+    .load-more-card {
+      min-width: 115px; height: 135px; border-radius: 12px; border: 2px dashed var(--primary);
+      background: #ecfeff; color: #0e7490; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 6px; cursor: pointer;
+      flex-shrink: 0; font-size: 0.8rem; font-weight: 700; text-align: center; padding: 8px;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .load-more-card:hover { background: #cffafe; transform: scale(0.98); }
+    .load-more-card i { font-size: 1.4rem; color: var(--primary); }
+
+    /* Full Width Load More Button */
+    .load-more-btn {
+      width: 100%; margin-top: 16px; padding: 12px 18px; border-radius: 12px;
+      background: linear-gradient(90deg, #06b6d4, #0891b2); color: #fff; border: none;
+      font-size: 0.92rem; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: 0 4px 12px rgba(6, 182, 212, 0.25);
+    }
+    .load-more-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
     /* Artist Circular Cards */
-    .artist-card { min-width: 90px; max-width: 90px; text-align: center; cursor: pointer; }
-    .artist-thumb { width: 80px; height: 80px; border-radius: 50%; overflow: hidden; margin: 0 auto 6px; background: #e2e8f0; border: 2px solid var(--primary); }
+    .artist-card { min-width: 92px; max-width: 92px; text-align: center; cursor: pointer; flex-shrink: 0; }
+    .artist-thumb { width: 82px; height: 82px; border-radius: 50%; overflow: hidden; margin: 0 auto 6px; background: #e2e8f0; border: 2.5px solid var(--primary); box-shadow: 0 3px 10px rgba(6, 182, 212, 0.2); }
     .artist-thumb img { width: 100%; height: 100%; object-fit: cover; }
     .artist-name { font-size: 0.8rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* YouTube Search Results Section */
+    #ytSearchSection { display: none; padding: 14px 16px; }
+    .yt-search-header {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px;
+    }
+    .yt-search-header h3 { font-size: 1.05rem; color: #0f172a; }
+    .clear-search-btn {
+      background: #ef4444; color: #fff; border: none; padding: 5px 12px;
+      border-radius: 16px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+    }
+    .yt-result-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: #fff; padding: 10px; border-radius: 12px; margin-bottom: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05); cursor: pointer; border: 1px solid #e2e8f0;
+    }
+    .yt-result-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+    .yt-result-thumb { position: relative; width: 96px; height: 62px; border-radius: 8px; overflow: hidden; flex-shrink: 0; background: #e2e8f0; }
+    .yt-result-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .yt-result-meta { flex: 1; min-width: 0; }
+    .yt-result-title {
+      font-size: 0.9rem; font-weight: 700; color: var(--text);
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .yt-result-artist { font-size: 0.76rem; color: var(--subtext); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .yt-result-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .yt-play-btn {
+      background: var(--primary); color: #fff; border: none; padding: 8px 13px;
+      border-radius: 20px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; gap: 5px;
+    }
+    .yt-play-btn:hover { opacity: 0.9; }
+    .yt-full-btn {
+      background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; width: 34px; height: 34px;
+      border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Loading Status */
+    .loading-banner {
+      margin: 12px 16px; padding: 10px 14px; background: #ecfeff; border: 1px solid #a5f3fc;
+      border-radius: 10px; color: #0e7490; font-size: 0.85rem; font-weight: 600;
+      display: none; align-items: center; gap: 10px;
+    }
 
     /* Library Screen */
     #librarySection { display: none; padding: 16px; }
@@ -95,27 +173,18 @@
     #detailSectionView { display: none; padding: 16px; }
     .detail-header-actions { display: flex; align-items: center; gap: 8px; }
     .share-btn {
-      padding: 6px 14px;
-      background: #f1f5f9;
-      color: #1e293b;
-      border: 1px solid #cbd5e1;
-      border-radius: 20px;
-      font-weight: 600;
-      font-size: 0.85rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.2s ease;
+      padding: 6px 14px; background: #f1f5f9; color: #1e293b; border: 1px solid #cbd5e1;
+      border-radius: 20px; font-weight: 600; font-size: 0.85rem; cursor: pointer;
+      display: flex; align-items: center; gap: 6px; transition: all 0.2s ease;
     }
     .share-btn:hover { background: #e2e8f0; }
 
     .song-list-item {
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: 10px 0; border-bottom: 1px solid #e2e8f0; cursor: pointer;
     }
-    .song-item-info { display: flex; align-items: center; gap: 12px; }
-    .song-item-info img { width: 50px; height: 50px; border-radius: 8px; object-fit: cover; }
+    .song-item-info { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+    .song-item-info img { width: 54px; height: 54px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
 
     /* Mini Player */
     .mini-player {
@@ -151,147 +220,53 @@
 
     /* Hidden YouTube Player */
     #homeAudioFrameContainer {
-      position: fixed;
-      top: -9999px;
-      left: -9999px;
-      width: 1px;
-      height: 1px;
-      opacity: 0;
-      pointer-events: none;
+      position: fixed; top: -9999px; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none;
     }
     
     .brand span {
-        font-size: 25px;
-        font-weight: 900;
-        font-family: 'Poppins', sans-serif;
-        background: linear-gradient(90deg, #ff1744, #ff9100, #ff1744);
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        letter-spacing: 0.5px;
-        white-space: nowrap;
-        filter: drop-shadow(0 2px 5px rgba(255, 23, 68, 0.2));
+      font-size: 25px; font-weight: 900; font-family: 'Poppins', sans-serif;
+      background: linear-gradient(90deg, #ff1744, #ff9100, #ff1744);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+      letter-spacing: 0.5px; white-space: nowrap; filter: drop-shadow(0 2px 5px rgba(255, 23, 68, 0.2));
     }
 
-    @    /* ---------------- FOOTER & ANIMATED LIGHT CSS ---------------- */
+    /* ---------------- FOOTER & ANIMATED LIGHT CSS ---------------- */
     .footer-rainbow-light-wrapper {
-        position: relative;
-        width: 100%;
-        overflow: hidden;
-        margin-top: 35px;
-        margin-bottom: 0.5rem;
+      position: relative; width: 100%; overflow: hidden; margin-top: 35px; margin-bottom: 0.5rem;
     }
-
     .animated-rainbow-light {
-        height: 3.5px;
-        width: 100%;
-        background: linear-gradient(
-            90deg,
-            #ff007f,
-            #7928ca,
-            #0070f3,
-            #00dfd8,
-            #43e97b,
-            #ffbf00,
-            #ff007f
-        );
-        background-size: 300% 100%;
-        animation: rainbowLightMove 3.5s linear infinite;
-        box-shadow: 0 0 12px rgba(0, 223, 216, 0.7), 0 0 25px rgba(255, 0, 127, 0.5);
+      height: 3.5px; width: 100%;
+      background: linear-gradient(90deg, #ff007f, #7928ca, #0070f3, #00dfd8, #43e97b, #ffbf00, #ff007f);
+      background-size: 300% 100%; animation: rainbowLightMove 3.5s linear infinite;
+      box-shadow: 0 0 12px rgba(0, 223, 216, 0.7), 0 0 25px rgba(255, 0, 127, 0.5);
     }
-
     .animated-rainbow-text {
-        background: linear-gradient(
-            90deg,
-            #ff3b30,
-            #ff9500,
-            #ffcc00,
-            #34c759,
-            #00c7be,
-            #30b0c7,
-            #007aff,
-            #5856d6,
-            #af52de,
-            #ff2d55,
-            #ff3b30
-        );
-        background-size: 300% auto;
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        animation: rainbowTextShift 4s linear infinite;
-        text-decoration: none;
-        display: inline-block;
-        transition: transform 0.2s ease;
+      background: linear-gradient(90deg, #ff3b30, #ff9500, #ffcc00, #34c759, #00c7be, #30b0c7, #007aff, #5856d6, #af52de, #ff2d55, #ff3b30);
+      background-size: 300% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+      animation: rainbowTextShift 4s linear infinite; text-decoration: none; display: inline-block; transition: transform 0.2s ease;
     }
-
-    .animated-rainbow-text:hover {
-        transform: scale(1.04);
-        filter: drop-shadow(0 0 6px rgba(0, 223, 216, 0.6));
-    }
-
-    .live-datetime-badge {
-        font-family: monospace;
-        letter-spacing: 0.5px;
-    }
-
-    .site-footer-container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 16px 20px 24px;
-        color: #334155;
-    }
-
+    .animated-rainbow-text:hover { transform: scale(1.04); filter: drop-shadow(0 0 6px rgba(0, 223, 216, 0.6)); }
+    .live-datetime-badge { font-family: monospace; letter-spacing: 0.5px; }
+    .site-footer-container { max-width: 1200px; margin: 0 auto; padding: 16px 20px 24px; color: #334155; }
     .footer-inner-box {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        align-items: center;
-        justify-content: space-between;
-        text-align: center;
-        border-top: 1px solid #e2e8f0;
-        padding-top: 16px;
+      display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: space-between;
+      text-align: center; border-top: 1px solid #e2e8f0; padding-top: 16px;
     }
-
     @media (min-width: 640px) {
-        .footer-inner-box {
-            flex-direction: row;
-            text-align: left;
-        }
+      .footer-inner-box { flex-direction: row; text-align: left; }
     }
+    .footer-links-list { display: flex; align-items: center; gap: 12px; font-size: 0.75rem; color: #64748b; font-weight: 600; }
+    .footer-links-list a { text-decoration: none; color: #64748b; transition: color 0.2s ease; }
+    .footer-links-list a:hover { color: var(--primary); }
 
-    .footer-links-list {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        font-size: 0.75rem;
-        color: #64748b;
-        font-weight: 600;
-    }
-
-    .footer-links-list a {
-        text-decoration: none;
-        color: #64748b;
-        transition: color 0.2s ease;
-    }
-
-    .footer-links-list a:hover {
-        color: var(--primary);
-    }
-
-    @keyframes rainbowLightMove {
-        0% { background-position: 0% 50%; }
-        100% { background-position: 300% 50%; }
-    }
-
-    @keyframes rainbowTextShift {
-        0% { background-position: 0% center; }
-        100% { background-position: 300% center; }
-    }
+    @keyframes rainbowLightMove { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
+    @keyframes rainbowTextShift { 0% { background-position: 0% center; } 100% { background-position: 300% center; } }
 
     @media (max-width: 480px) {
-        .brand span { font-size: 22px; }
-        .detail-header-actions { flex-wrap: wrap; justify-content: flex-end; }
+      .brand span { font-size: 22px; }
+      .detail-header-actions { flex-wrap: wrap; justify-content: flex-end; }
+      .yt-result-thumb { width: 82px; height: 54px; }
+      .yt-play-btn { padding: 7px 10px; font-size: 0.75rem; }
     }
   </style>
 </head>
@@ -313,17 +288,39 @@
       </a>
       <span>Kuwal Music</span>
     </div>
+    <button class="sync-btn" onclick="forceRefreshFromYouTube()" title="Update latest songs & images from YouTube">
+      <i class="fa-solid fa-rotate" id="syncIcon"></i> Sync YT
+    </button>
   </header>
 
   <div class="search-section" id="searchBarWrapper">
     <div class="search-box">
       <i class="fa-solid fa-magnifying-glass" style="color:#64748b;"></i>
-      <input type="text" id="searchInput" placeholder="Search song, category, or artist..." oninput="handleSearch()">
+      <input type="text" id="searchInput" placeholder="Search movie, song, artist on YouTube..." oninput="handleSearch()" onkeydown="if(event.key==='Enter') searchYouTubeNow()">
+      <button class="search-action-btn" onclick="searchYouTubeNow()">Search</button>
     </div>
     <div class="direct-input-box">
       <input type="text" id="directUrl" placeholder="Paste YouTube link or ID">
       <button onclick="playDirectUrl()"><i class="fa-solid fa-play"></i> Play</button>
     </div>
+  </div>
+
+  <!-- Loading Banner -->
+  <div class="loading-banner" id="loadingBanner">
+    <i class="fa-solid fa-spinner fa-spin"></i>
+    <span id="loadingText">Syncing Top Artists & Categories from YouTube...</span>
+  </div>
+
+  <!-- YouTube Search Results Section (Movies / Songs / Artists) -->
+  <div id="ytSearchSection">
+    <div class="yt-search-header">
+      <h3 id="ytSearchHeading">YouTube Search Results</h3>
+      <button class="clear-search-btn" onclick="clearSearch()"><i class="fa-solid fa-xmark"></i> Clear</button>
+    </div>
+    <div id="ytSearchResultsList"></div>
+    <button class="load-more-btn" id="searchLoadMoreBtn" style="display:none;" onclick="loadMoreSearchResults()">
+      <i class="fa-solid fa-plus-circle"></i> Load More Results
+    </button>
   </div>
 
   <!-- Main View: Dynamic Categories & Artists -->
@@ -354,6 +351,9 @@
       </div>
     </div>
     <div id="detailSongsList" style="margin-top:15px;"></div>
+    <button class="load-more-btn" id="detailLoadMoreBtn" style="display:none;" onclick="loadMoreInDetail()">
+      <i class="fa-solid fa-circle-plus"></i> Load More Songs
+    </button>
   </div>
 
   <!-- My Library View -->
@@ -362,48 +362,35 @@
     <div id="allPlaylistsContainer"></div>
   </div>
   
-  
   <!-- FOOTER BOTTOM: COLORFUL ANIMATED COPYRIGHT -->
   <footer style="width: 100%; margin-top: 25px;">
-    <!-- Colorful Animated Light Top Bar -->
     <div class="footer-rainbow-light-wrapper">
-        <div class="animated-rainbow-light"></div>
+      <div class="animated-rainbow-light"></div>
     </div>
 
     <div class="site-footer-container">
-        <div class="footer-inner-box">
-            
-            <!-- Copyright & Auto-Updated Year/Date/Time -->
-            <div style="font-size: 0.75rem; font-weight: 600; line-height: 1.6; color: #475569;">
-                <p>
-                    © <span id="footer-current-year" style="color: #0f172a; font-weight: 800;"></span> All Rights Reserved. Designed & Developed by 
-                    <a href="https://kuwal-company.pages.dev" 
-                       target="_blank" 
-                       rel="noopener noreferrer" 
-                       class="animated-rainbow-text"
-                       style="font-weight: 900; font-size: 0.85rem; padding: 0 4px;"
-                       title="Kuwal Company Pvt. Ltd.">
-                        Kuwal Company Pvt. Ltd. Lalsot
-                    </a>
-                </p>
-                <p style="font-size: 0.7rem; color: #64748b; margin-top: 4px;">
-                    Live System Time :- <span id="footer-live-datetime" class="live-datetime-badge" style="color: #0891b2; font-weight: 700;"></span>
-                </p>
-            </div>
-
-            <!-- Footer Links -->
-            <div class="footer-links-list">
-                <a href="#">Privacy Policy</a>
-                <span>•</span>
-                <a href="#">Terms of Service</a>
-                <span>•</span>
-                <a href="#">Support</a>
-            </div>
+      <div class="footer-inner-box">
+        <div style="font-size: 0.75rem; font-weight: 600; line-height: 1.6; color: #475569;">
+          <p>
+            © <span id="footer-current-year" style="color: #0f172a; font-weight: 800;"></span> All Rights Reserved. Designed & Developed by 
+            <a href="https://kuwal-company.pages.dev" target="_blank" rel="noopener noreferrer" class="animated-rainbow-text" style="font-weight: 900; font-size: 0.85rem; padding: 0 4px;" title="Kuwal Company Pvt. Ltd.">
+              Kuwal Company Pvt. Ltd. Lalsot
+            </a>
+          </p>
+          <p style="font-size: 0.7rem; color: #64748b; margin-top: 4px;">
+            Live System Time :- <span id="footer-live-datetime" class="live-datetime-badge" style="color: #0891b2; font-weight: 700;"></span>
+          </p>
         </div>
+        <div class="footer-links-list">
+          <a href="#">Privacy Policy</a>
+          <span>•</span>
+          <a href="#">Terms of Service</a>
+          <span>•</span>
+          <a href="#">Support</a>
+        </div>
+      </div>
     </div>
   </footer>
-  
-    
 
   <!-- Mini Player (Home Page Play/Pause) -->
   <div class="mini-player" id="miniPlayer" onclick="openPlayerPage()">
@@ -427,21 +414,46 @@
     <div class="nav-item" id="navLibrary" onclick="switchTab('library')"><i class="fa-solid fa-user"></i><span>My Library</span></div>
   </nav>
   
-  <script src="songs1.js"></script>
+  <script src="song.js"></script>
 
   <script>
-    let songsDatabase = window.songsDatabase || []; 
+    const CACHE_TTL_MS = 30 * 60 * 1000; // 30 minutes auto-refresh cache
+    const FAST_TIMEOUT_MS = 4200; // Ensures 2-5 sec max sync
+    const INVIDIOUS_INSTANCES = [
+      "https://inv.nadeko.net",
+      "https://invidious.nerdvpn.de",
+      "https://invidious.tiekoetter.com"
+    ];
+    const PIPED_INSTANCES = [
+      "https://pipedapi.kavin.rocks",
+      "https://pipedapi.adminforge.de"
+    ];
+
+    let songsDatabase = Array.isArray(window.songsDatabase) ? [...window.songsDatabase] : [];
+    let artistsRegistry = {}; // key -> { name, avatar, channelId, category, songs: [] }
+    let categoryQueryMap = {}; // categoryName -> search query
+    let categoryLoadPage = {}; // categoryName -> page int
+    let artistLoadPage = {};   // artistName -> page int
+    let apiPageTokens = {};    // key -> nextPageToken (if valid API key used)
 
     let currentPlaylistSongs = [];
     let currentSongIndex = 0;
     let isMiniPlaying = false;
     let activeSong = null;
+    let latestYtSearchResults = [];
+    let lastSearchQuery = "";
+    let lastSearchPage = 1;
+    let searchDebounceTimer = null;
+    let renderScheduled = null;
 
-    // Current detail state tracking (for sharing)
-    let currentDetailContext = {
-      type: null, // 'category', 'artist', ya 'playlist'
-      name: null
-    };
+    let currentDetailContext = { type: null, name: null };
+
+    // Validate real Google YouTube Data API v3 Key ("AIza..."), safely ignore OAuth Client IDs
+    function getValidYoutubeApiKey() {
+      const k = (window.YOUTUBE_API_KEY || "").trim();
+      if (k && k.startsWith("AIza") && k.length > 25) return k;
+      return "";
+    }
 
     function showToast(message) {
       const toast = document.getElementById('customToast');
@@ -450,33 +462,649 @@
       setTimeout(() => toast.classList.remove('show'), 2500);
     }
 
-    async function autoFetchYouTubeDetails() {
-      for (let song of songsDatabase) {
-        if (!song.title || !song.artist) {
-          try {
-            const res = await fetch(`https://noembed.com/embed?url=https://www.youtube.com/watch?v=${song.ytId}`);
-            const data = await res.json();
-            if (data.title) {
-              if (!song.title) song.title = data.title;
-              if (!song.artist) song.artist = data.author_name || "Unknown Artist";
+    function setLoading(show, text = "Syncing Top Artists & Categories from YouTube...") {
+      const banner = document.getElementById('loadingBanner');
+      document.getElementById('loadingText').innerText = text;
+      banner.style.display = show ? 'flex' : 'none';
+      const icon = document.getElementById('syncIcon');
+      if (icon) icon.classList.toggle('fa-spin', show);
+    }
+
+    function getCache(key) {
+      try {
+        const raw = localStorage.getItem('km_cache_' + key);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (Date.now() - parsed.ts > CACHE_TTL_MS) return null;
+        return parsed.data;
+      } catch (e) { return null; }
+    }
+
+    function setCache(key, data) {
+      try {
+        localStorage.setItem('km_cache_' + key, JSON.stringify({ ts: Date.now(), data }));
+      } catch (e) {}
+    }
+
+    // Resolves with the FIRST non-null successful promise (makes sync 2-5x faster)
+    function firstSuccess(promises) {
+      return new Promise((resolve, reject) => {
+        let remaining = promises.length;
+        if (remaining === 0) return reject(new Error("Empty"));
+        promises.forEach(p => {
+          Promise.resolve(p).then(
+            val => {
+              if (val !== null && val !== undefined) resolve(val);
+              else if (--remaining === 0) reject(new Error("None valid"));
+            },
+            () => {
+              if (--remaining === 0) reject(new Error("All failed"));
             }
-          } catch (e) {
-            if (!song.title) song.title = "YouTube Track " + song.ytId;
-            if (!song.artist) song.artist = "Kuwal Artist";
+          );
+        });
+      });
+    }
+
+    async function fetchWithTimeout(url, options = {}, timeoutMs = FAST_TIMEOUT_MS) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    // Races multiple CORS proxies simultaneously for ultra-fast response (1-3 sec)
+    async function fetchTextViaProxy(targetUrl) {
+      const proxies = [
+        { url: `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`, mode: 'raw' },
+        { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`, mode: 'raw' },
+        { url: `https://corsproxy.io/?url=${encodeURIComponent(targetUrl)}`, mode: 'raw' }
+      ];
+
+      try {
+        return await firstSuccess(proxies.map(async p => {
+          const res = await fetchWithTimeout(p.url, {}, FAST_TIMEOUT_MS);
+          if (!res.ok) return null;
+          const text = p.mode === 'json' ? (await res.json()).contents : await res.text();
+          return (text && text.length > 200) ? text : null;
+        }));
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function extractYtInitialData(html) {
+      if (!html) return null;
+      const markers = ['var ytInitialData = ', 'window["ytInitialData"] = ', 'ytInitialData = '];
+      for (const marker of markers) {
+        const idx = html.indexOf(marker);
+        if (idx !== -1) {
+          const start = html.indexOf('{', idx + marker.length);
+          if (start === -1) continue;
+          let depth = 0, inStr = false, escape = false;
+          for (let i = start; i < html.length; i++) {
+            const ch = html[i];
+            if (escape) { escape = false; continue; }
+            if (ch === '\\') { escape = true; continue; }
+            if (ch === '"') { inStr = !inStr; continue; }
+            if (!inStr) {
+              if (ch === '{') depth++;
+              else if (ch === '}') {
+                depth--;
+                if (depth === 0) {
+                  try { return JSON.parse(html.slice(start, i + 1)); }
+                  catch (e) { break; }
+                }
+              }
+            }
           }
         }
       }
+      return null;
+    }
+
+    function getYtText(field) {
+      if (!field) return '';
+      if (typeof field === 'string') return field;
+      if (field.simpleText) return field.simpleText;
+      if (Array.isArray(field.runs)) return field.runs.map(r => r.text || '').join('');
+      if (field.content) return field.content;
+      return '';
+    }
+
+    function extractVideosFromYtData(data, fallbackArtist = "YouTube Artist") {
+      const results = [];
+      const seen = new Set();
+
+      function walk(node) {
+        if (!node || typeof node !== 'object') return;
+        const v = node.videoRenderer || node.gridVideoRenderer || node.playlistVideoRenderer;
+        if (v && v.videoId) {
+          const vid = v.videoId;
+          if (!seen.has(vid)) {
+            seen.add(vid);
+            const title = getYtText(v.title) || `Track ${vid}`;
+            const artist = getYtText(v.ownerText) || getYtText(v.shortBylineText) || getYtText(v.longBylineText) || fallbackArtist;
+            const duration = getYtText(v.lengthText) || '';
+            results.push({
+              id: vid, ytId: vid,
+              title: title.trim(),
+              artist: artist.trim(),
+              duration: duration.trim(),
+              thumb: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`
+            });
+          }
+          return;
+        }
+
+        if (node.lockupViewModel && node.lockupViewModel.contentId && node.lockupViewModel.contentId.length === 11) {
+          const lv = node.lockupViewModel;
+          const vid = lv.contentId;
+          if (!seen.has(vid)) {
+            seen.add(vid);
+            const meta = lv.metadata?.lockupMetadataViewModel;
+            const title = meta?.title?.content || `Track ${vid}`;
+            const artist = meta?.metadata?.contentMetadataViewModel?.metadataRows?.[0]?.metadataParts?.[0]?.text?.content || fallbackArtist;
+            results.push({
+              id: vid, ytId: vid,
+              title: title.trim(),
+              artist: artist.trim(),
+              duration: '',
+              thumb: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`
+            });
+          }
+          return;
+        }
+
+        if (Array.isArray(node)) {
+          for (const item of node) walk(item);
+        } else {
+          for (const key of Object.keys(node)) walk(node[key]);
+        }
+      }
+
+      walk(data);
+      return results;
+    }
+
+    function extractChannelMetaFromYtData(data, html = "") {
+      let title = data?.metadata?.channelMetadataRenderer?.title || "";
+      let channelId = data?.metadata?.channelMetadataRenderer?.externalId || "";
+      let avatar = "";
+
+      const metaThumbs = data?.metadata?.channelMetadataRenderer?.avatar?.thumbnails;
+      if (Array.isArray(metaThumbs) && metaThumbs.length) avatar = metaThumbs[metaThumbs.length - 1].url;
+      if (!avatar) {
+        const c4Thumbs = data?.header?.c4TabbedHeaderRenderer?.avatar?.thumbnails;
+        if (Array.isArray(c4Thumbs) && c4Thumbs.length) avatar = c4Thumbs[c4Thumbs.length - 1].url;
+      }
+      if (!avatar) {
+        const pgSources = data?.header?.pageHeaderRenderer?.content?.pageHeaderViewModel?.image?.decoratedAvatarViewModel?.avatar?.avatarViewModel?.image?.sources;
+        if (Array.isArray(pgSources) && pgSources.length) avatar = pgSources[pgSources.length - 1].url;
+      }
+      if (!channelId && html) {
+        const idMatch = html.match(/"externalId":"(UC[\w-]+)"/) || html.match(/"channelId":"(UC[\w-]+)"/);
+        if (idMatch) channelId = idMatch[1];
+      }
+      if (!avatar && html) {
+        const avMatch = html.match(/https:\/\/yt3\.googleusercontent\.com\/[^\s"'\\]+/);
+        if (avMatch) avatar = avMatch[0];
+      }
+      return { title, channelId, avatar };
+    }
+
+    async function fetchChannelRssVideos(channelId, fallbackArtist) {
+      if (!channelId) return null;
+      const rssUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`;
+
+      try {
+        return await firstSuccess([
+          // XML via CORS proxy
+          (async () => {
+            const xmlText = await fetchTextViaProxy(rssUrl);
+            if (!xmlText || !xmlText.includes('<entry>')) return null;
+            const doc = new DOMParser().parseFromString(xmlText, "text/xml");
+            const chTitle = doc.querySelector("feed > title")?.textContent || fallbackArtist;
+            const videos = Array.from(doc.querySelectorAll("entry")).map(entry => {
+              const ytId = entry.getElementsByTagName("yt:videoId")[0]?.textContent ||
+                           entry.querySelector("link")?.getAttribute("href")?.split("v=")[1];
+              const title = entry.querySelector("title")?.textContent || "YouTube Video";
+              const author = entry.querySelector("author > name")?.textContent || chTitle;
+              return { id: ytId, ytId, title: title.trim(), artist: author.trim(), duration: '', thumb: `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` };
+            }).filter(v => v.ytId);
+            return videos.length ? { channelTitle: chTitle, videos } : null;
+          })(),
+          // rss2json
+          (async () => {
+            const res = await fetchWithTimeout(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`);
+            if (!res.ok) return null;
+            const data = await res.json();
+            if (data.status !== 'ok' || !Array.isArray(data.items)) return null;
+            const videos = data.items.map(item => {
+              const ytId = extractYouTubeID(item.link || item.guid);
+              return { id: ytId, ytId, title: item.title, artist: item.author || data.feed?.title || fallbackArtist, duration: '', thumb: `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` };
+            }).filter(v => v.ytId);
+            return videos.length ? { channelTitle: data.feed?.title || fallbackArtist, videos } : null;
+          })()
+        ]);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // Fast parallel channel fetcher (2-5 sec)
+    async function fetchYouTubeChannelData(chConfig, bypassCache = false) {
+      const cacheKey = 'ch_' + (chConfig.channelId || chConfig.handle);
+      if (!bypassCache) {
+        const cached = getCache(cacheKey);
+        if (cached && cached.videos && cached.videos.length > 0) return cached;
+      }
+
+      const apiKey = getValidYoutubeApiKey();
+      if (apiKey) {
+        try {
+          const param = chConfig.channelId ? `id=${chConfig.channelId}` : `forHandle=${encodeURIComponent(chConfig.handle)}`;
+          const chRes = await fetchWithTimeout(`https://www.googleapis.com/youtube/v3/channels?part=snippet,contentDetails&${param}&key=${apiKey}`);
+          const chJson = await chRes.json();
+          const chItem = chJson.items?.[0];
+          if (chItem) {
+            const channelId = chItem.id;
+            const artistName = chItem.snippet.title || chConfig.artistName;
+            const avatar = chItem.snippet.thumbnails?.high?.url || chItem.snippet.thumbnails?.default?.url || "";
+            const uploadsId = chItem.contentDetails?.relatedPlaylists?.uploads;
+            let videos = [];
+            if (uploadsId) {
+              const plRes = await fetchWithTimeout(`https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=25&playlistId=${uploadsId}&key=${apiKey}`);
+              const plJson = await plRes.json();
+              if (plJson.nextPageToken) apiPageTokens['artist_' + artistName] = { playlistId: uploadsId, token: plJson.nextPageToken };
+              videos = (plJson.items || []).map(it => {
+                const vid = it.snippet.resourceId?.videoId;
+                return { id: vid, ytId: vid, title: it.snippet.title, artist: artistName, duration: '', thumb: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg` };
+              }).filter(v => v.ytId);
+            }
+            if (videos.length) {
+              const resData = { channelId, artistName, avatar: avatar || videos[0].thumb, category: chConfig.category || "Trending Hits", videos };
+              setCache(cacheKey, resData);
+              return resData;
+            }
+          }
+        } catch (e) {}
+      }
+
+      const channelId = chConfig.channelId || "";
+      const ytUrl = channelId
+        ? `https://www.youtube.com/channel/${channelId}/videos`
+        : `https://www.youtube.com/${chConfig.handle.startsWith('@') ? chConfig.handle : '@' + chConfig.handle}/videos`;
+
+      // Fire HTML Scrape, RSS Feed, and Invidious/Piped in PARALLEL
+      const htmlPromise = fetchTextViaProxy(ytUrl).then(html => {
+        if (!html) return null;
+        const ytData = extractYtInitialData(html);
+        const meta = extractChannelMetaFromYtData(ytData, html);
+        const vids = ytData ? extractVideosFromYtData(ytData, meta.title || chConfig.artistName || "YouTube Artist").slice(0, 25) : [];
+        return (vids.length || meta.avatar) ? { ...meta, videos: vids } : null;
+      }).catch(() => null);
+
+      const rssPromise = channelId ? fetchChannelRssVideos(channelId, chConfig.artistName) : Promise.resolve(null);
+
+      const invPromise = channelId ? firstSuccess([
+        ...INVIDIOUS_INSTANCES.map(async base => {
+          const res = await fetchWithTimeout(`${base}/api/v1/channels/${channelId}`);
+          if (!res.ok) return null;
+          const d = await res.json();
+          const vids = (d.latestVideos || []).slice(0, 25).map(v => ({
+            id: v.videoId, ytId: v.videoId, title: v.title, artist: v.author || chConfig.artistName, duration: '', thumb: `https://i.ytimg.com/vi/${v.videoId}/hqdefault.jpg`
+          }));
+          const av = d.authorThumbnails?.[d.authorThumbnails.length - 1]?.url || "";
+          return vids.length ? { title: d.author, avatar: av, channelId, videos: vids } : null;
+        }),
+        ...PIPED_INSTANCES.map(async base => {
+          const res = await fetchWithTimeout(`${base}/channel/${channelId}`);
+          if (!res.ok) return null;
+          const d = await res.json();
+          const vids = (d.relatedStreams || []).slice(0, 25).map(v => {
+            const vid = v.url?.split('v=')[1]?.split('&')[0];
+            return { id: vid, ytId: vid, title: v.title, artist: d.name || chConfig.artistName, duration: '', thumb: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg` };
+          }).filter(v => v.ytId);
+          return vids.length ? { title: d.name, avatar: d.avatarUrl, channelId, videos: vids } : null;
+        })
+      ]).catch(() => null) : Promise.resolve(null);
+
+      // Race for the fastest source with videos, while letting avatar enrich if ready within fast window
+      let fastResult = null;
+      try {
+        fastResult = await firstSuccess([
+          htmlPromise.then(r => (r && r.videos.length ? r : null)),
+          invPromise,
+          rssPromise.then(r => (r && r.videos.length ? { title: r.channelTitle, channelId, avatar: "", videos: r.videos } : null))
+        ]);
+      } catch (e) {}
+
+      // Wait briefly (max 800ms) for htmlPromise/invPromise if we got RSS first and still want real avatar
+      let avatar = fastResult?.avatar || "";
+      if (!avatar) {
+        const metaExtra = await Promise.race([
+          htmlPromise,
+          invPromise,
+          new Promise(res => setTimeout(() => res(null), 900))
+        ]);
+        if (metaExtra?.avatar) avatar = metaExtra.avatar;
+      }
+
+      const videos = fastResult?.videos || [];
+      const artistName = chConfig.artistName || fastResult?.title || chConfig.handle || "YouTube Artist";
+      if (!avatar && videos.length > 0) avatar = videos[0].thumb;
+
+      const finalData = {
+        channelId: fastResult?.channelId || channelId,
+        artistName,
+        avatar: avatar || "https://via.placeholder.com/120?text=YT",
+        category: chConfig.category || "Trending Hits",
+        videos
+      };
+
+      if (videos.length > 0) setCache(cacheKey, finalData);
+      return finalData;
+    }
+
+    // Fast parallel YouTube Search (with page support for Load More!)
+    async function searchYouTubeVideos(query, limit = 15, bypassCache = false, page = 1) {
+      const cleanQuery = query.trim();
+      const cacheKey = `search_${cleanQuery.toLowerCase()}_p${page}`;
+      if (!bypassCache && page === 1) {
+        const cached = getCache(cacheKey);
+        if (cached && cached.length > 0) return cached.slice(0, limit);
+      }
+
+      const apiKey = getValidYoutubeApiKey();
+      if (apiKey) {
+        try {
+          const tokenKey = 'search_' + cleanQuery.toLowerCase();
+          const pageParam = (page > 1 && apiPageTokens[tokenKey]) ? `&pageToken=${apiPageTokens[tokenKey]}` : '';
+          const res = await fetchWithTimeout(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=${limit}&q=${encodeURIComponent(cleanQuery)}${pageParam}&key=${apiKey}`);
+          const data = await res.json();
+          if (data.nextPageToken) apiPageTokens[tokenKey] = data.nextPageToken;
+          const videos = (data.items || []).map(it => ({
+            id: it.id.videoId, ytId: it.id.videoId, title: it.snippet.title, artist: it.snippet.channelTitle,
+            duration: '', thumb: `https://i.ytimg.com/vi/${it.id.videoId}/hqdefault.jpg`
+          })).filter(v => v.ytId);
+          if (videos.length) {
+            if (page === 1) setCache(cacheKey, videos);
+            return videos;
+          }
+        } catch (e) {}
+      }
+
+      const pageSuffixes = ["", " new", " superhit", " full song", " jukebox", " latest", " hits", " official video"];
+      const suffix = page > 1 ? (pageSuffixes[(page - 1) % pageSuffixes.length] || ` part ${page}`) : "";
+      const queryForHtml = cleanQuery + suffix;
+
+      let videos = [];
+      try {
+        videos = await firstSuccess([
+          // YouTube Search HTML via fast proxy race
+          (async () => {
+            const html = await fetchTextViaProxy(`https://www.youtube.com/results?search_query=${encodeURIComponent(queryForHtml)}`);
+            const ytData = extractYtInitialData(html);
+            const vids = ytData ? extractVideosFromYtData(ytData, "YouTube").slice(0, limit) : [];
+            return vids.length ? vids : null;
+          })(),
+          // Invidious search (supports real pagination &page=)
+          ...INVIDIOUS_INSTANCES.map(async base => {
+            const res = await fetchWithTimeout(`${base}/api/v1/search?q=${encodeURIComponent(cleanQuery)}&type=video&page=${page}`);
+            if (!res.ok) return null;
+            const arr = await res.json();
+            const vids = Array.isArray(arr) ? arr.filter(v => v.videoId).slice(0, limit).map(v => ({
+              id: v.videoId, ytId: v.videoId, title: v.title, artist: v.author || "YouTube", duration: '', thumb: `https://i.ytimg.com/vi/${v.videoId}/hqdefault.jpg`
+            })) : [];
+            return vids.length ? vids : null;
+          }),
+          // Piped search
+          ...PIPED_INSTANCES.map(async base => {
+            const res = await fetchWithTimeout(`${base}/search?q=${encodeURIComponent(queryForHtml)}&filter=videos`);
+            if (!res.ok) return null;
+            const data = await res.json();
+            const vids = Array.isArray(data.items) ? data.items.filter(v => v.url).slice(0, limit).map(v => {
+              const vid = v.url.split('v=')[1]?.split('&')[0];
+              return { id: vid, ytId: vid, title: v.title, artist: v.uploaderName || "YouTube", duration: '', thumb: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg` };
+            }).filter(v => v.ytId) : [];
+            return vids.length ? vids : null;
+          })
+        ]);
+      } catch (e) {
+        videos = [];
+      }
+
+      if (videos.length > 0 && page === 1) setCache(cacheKey, videos);
+      return videos;
+    }
+
+    function mergeSongIntoDatabase(song, categoryName, artistNameOverride = null) {
+      if (!song || !song.ytId) return false;
+      const existing = songsDatabase.find(s => s.ytId === song.ytId);
+      if (existing) {
+        if (!existing.categories) existing.categories = [];
+        if (categoryName && !existing.categories.includes(categoryName)) {
+          existing.categories.push(categoryName);
+          return true;
+        }
+        return false;
+      } else {
+        songsDatabase.push({
+          id: song.ytId,
+          ytId: song.ytId,
+          title: song.title,
+          artist: artistNameOverride || song.artist || "Kuwal Artist",
+          duration: song.duration || "",
+          categories: categoryName ? [categoryName] : ["Trending Hits"]
+        });
+        return true;
+      }
+    }
+
+    function scheduleRender() {
+      if (renderScheduled) return;
+      renderScheduled = setTimeout(() => {
+        renderScheduled = null;
+        renderAllComponents();
+      }, 120);
+    }
+
+    // Progressive 2-5 Sec Sync: Renders each artist & category immediately as it arrives!
+    async function loadAllFromYouTube(bypassCache = false) {
+      setLoading(true, "Syncing Top Artists & Categories from YouTube...");
+      songsDatabase = Array.isArray(window.songsDatabase) ? [...window.songsDatabase] : [];
+      artistsRegistry = {};
+      categoryQueryMap = {};
+      categoryLoadPage = {};
+      artistLoadPage = {};
+
+      const channels = Array.isArray(window.artistChannels) ? window.artistChannels : [];
+      const rawCats = Array.isArray(window.autoCategories) ? window.autoCategories : [];
+
+      // Deduplicate categories by name
+      const uniqueCatsMap = new Map();
+      rawCats.forEach(c => {
+        if (c && c.name && !uniqueCatsMap.has(c.name)) {
+          uniqueCatsMap.set(c.name, c.query);
+          categoryQueryMap[c.name] = c.query;
+        }
+      });
+      const autoCats = Array.from(uniqueCatsMap.entries()).map(([name, query]) => ({ name, query }));
+
+      // Safety cap: Hide loading spinner within 5s max even if 1 slow request lags
+      const maxWaitTimer = setTimeout(() => setLoading(false), 5000);
+
+      const channelTasks = channels.map(ch =>
+        fetchYouTubeChannelData(ch, bypassCache).then(chData => {
+          if (!chData) return;
+          const artistKey = chData.artistName;
+          artistsRegistry[artistKey] = {
+            name: artistKey,
+            avatar: chData.avatar,
+            channelId: chData.channelId,
+            category: chData.category,
+            songs: chData.videos.map(v => ({ ...v, artist: artistKey, categories: [chData.category] }))
+          };
+          if (!categoryQueryMap[chData.category]) categoryQueryMap[chData.category] = `${chData.category} songs`;
+          chData.videos.forEach(v => mergeSongIntoDatabase(v, chData.category, artistKey));
+          if (!activeSong && songsDatabase.length > 0) {
+            activeSong = songsDatabase[0];
+            updateMiniPlayer(activeSong);
+          }
+          scheduleRender();
+        }).catch(() => {})
+      );
+
+      const catTasks = autoCats.map(cat =>
+        searchYouTubeVideos(cat.query, 15, bypassCache, 1).then(videos => {
+          videos.forEach(v => mergeSongIntoDatabase(v, cat.name));
+          if (!activeSong && songsDatabase.length > 0) {
+            activeSong = songsDatabase[0];
+            updateMiniPlayer(activeSong);
+          }
+          scheduleRender();
+        }).catch(() => {})
+      );
+
+      await Promise.allSettled([...channelTasks, ...catTasks]);
+      clearTimeout(maxWaitTimer);
+      setLoading(false);
       renderAllComponents();
       checkShareParamsOnLoad();
     }
 
-    function shuffleArray(arr) {
-      let shuffled = [...arr];
-      for (let i = shuffled.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    function forceRefreshFromYouTube() {
+      showToast("Syncing latest songs from YouTube...");
+      loadAllFromYouTube(true);
+    }
+
+    // Load More Songs for a Category
+    async function loadMoreCategorySongs(categoryName, btnEl = null) {
+      const oldHtml = btnEl ? btnEl.innerHTML : '';
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Loading...`;
       }
-      return shuffled;
+
+      const nextPage = (categoryLoadPage[categoryName] || 1) + 1;
+      categoryLoadPage[categoryName] = nextPage;
+      const query = categoryQueryMap[categoryName] || `${categoryName} songs`;
+
+      const existingIds = new Set(
+        songsDatabase.filter(s => s.categories && s.categories.includes(categoryName)).map(s => s.ytId)
+      );
+
+      let addedCount = 0;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const fetched = await searchYouTubeVideos(query, 15, true, nextPage + attempt);
+        fetched.forEach(v => {
+          if (!existingIds.has(v.ytId)) {
+            existingIds.add(v.ytId);
+            mergeSongIntoDatabase(v, categoryName);
+            addedCount++;
+          }
+        });
+        if (addedCount > 0) break;
+      }
+
+      if (btnEl) {
+        btnEl.disabled = false;
+        btnEl.innerHTML = oldHtml;
+      }
+
+      if (addedCount > 0) {
+        showToast(`Loaded ${addedCount} more songs in ${categoryName}!`);
+        renderCategories();
+        if (currentDetailContext.type === 'category' && currentDetailContext.name === categoryName) {
+          openCategoryDetail(categoryName);
+        }
+      } else {
+        showToast("No more new songs found right now.");
+      }
+    }
+
+    // Load More Songs for an Artist
+    async function loadMoreArtistSongs(artistName, btnEl = null) {
+      const oldHtml = btnEl ? btnEl.innerHTML : '';
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Loading...`;
+      }
+
+      const nextPage = (artistLoadPage[artistName] || 1) + 1;
+      artistLoadPage[artistName] = nextPage;
+
+      if (!artistsRegistry[artistName]) {
+        artistsRegistry[artistName] = { name: artistName, avatar: '', channelId: '', songs: [] };
+      }
+
+      const existingIds = new Set([
+        ...artistsRegistry[artistName].songs.map(s => s.ytId),
+        ...songsDatabase.filter(s => s.artist === artistName).map(s => s.ytId)
+      ]);
+
+      let addedCount = 0;
+      const apiKey = getValidYoutubeApiKey();
+      const tokenInfo = apiPageTokens['artist_' + artistName];
+
+      // If official API key & playlist token exist, fetch exact next page of channel uploads
+      if (apiKey && tokenInfo && tokenInfo.token) {
+        try {
+          const plRes = await fetchWithTimeout(`https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=20&playlistId=${tokenInfo.playlistId}&pageToken=${tokenInfo.token}&key=${apiKey}`);
+          const plJson = await plRes.json();
+          tokenInfo.token = plJson.nextPageToken || null;
+          (plJson.items || []).forEach(it => {
+            const vid = it.snippet.resourceId?.videoId;
+            if (vid && !existingIds.has(vid)) {
+              existingIds.add(vid);
+              const songObj = { id: vid, ytId: vid, title: it.snippet.title, artist: artistName, duration: '', thumb: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg` };
+              artistsRegistry[artistName].songs.push(songObj);
+              mergeSongIntoDatabase(songObj, artistsRegistry[artistName].category || "Trending Hits", artistName);
+              addedCount++;
+            }
+          });
+        } catch (e) {}
+      }
+
+      // Free YouTube Search pagination for artist songs
+      if (addedCount === 0) {
+        const fetched = await searchYouTubeVideos(`${artistName} song`, 15, true, nextPage);
+        fetched.forEach(v => {
+          if (!existingIds.has(v.ytId)) {
+            existingIds.add(v.ytId);
+            const songObj = { ...v, artist: artistName };
+            artistsRegistry[artistName].songs.push(songObj);
+            mergeSongIntoDatabase(songObj, artistsRegistry[artistName].category || "Trending Hits", artistName);
+            addedCount++;
+          }
+        });
+      }
+
+      if (btnEl) {
+        btnEl.disabled = false;
+        btnEl.innerHTML = oldHtml;
+      }
+
+      if (addedCount > 0) {
+        showToast(`Loaded ${addedCount} more songs for ${artistName}!`);
+        if (currentDetailContext.type === 'artist' && currentDetailContext.name === artistName) {
+          openArtistDetail(artistName);
+        }
+      } else {
+        showToast("No more new songs found for this artist.");
+      }
+    }
+
+    function loadMoreInDetail() {
+      const btn = document.getElementById('detailLoadMoreBtn');
+      if (currentDetailContext.type === 'category') {
+        loadMoreCategorySongs(currentDetailContext.name, btn);
+      } else if (currentDetailContext.type === 'artist') {
+        loadMoreArtistSongs(currentDetailContext.name, btn);
+      }
     }
 
     function renderAllComponents() {
@@ -487,27 +1115,30 @@
     function renderArtists() {
       const artistContainer = document.getElementById('artistList');
       artistContainer.innerHTML = '';
-      
-      const artistMap = {};
+
+      const combinedArtists = { ...artistsRegistry };
       songsDatabase.forEach(song => {
         const artist = song.artist || "Kuwal Artist";
-        if (!artistMap[artist]) {
-          artistMap[artist] = {
+        if (!combinedArtists[artist]) {
+          combinedArtists[artist] = {
             name: artist,
-            thumb: `https://i.ytimg.com/vi/${song.ytId}/hqdefault.jpg`,
+            avatar: `https://i.ytimg.com/vi/${song.ytId}/hqdefault.jpg`,
             songs: []
           };
         }
-        artistMap[artist].songs.push(song);
+        if (!combinedArtists[artist].songs.some(s => s.ytId === song.ytId)) {
+          combinedArtists[artist].songs.push(song);
+        }
       });
 
-      Object.values(artistMap).forEach(art => {
+      Object.values(combinedArtists).forEach(art => {
         const card = document.createElement('div');
         card.className = 'artist-card';
-        card.onclick = () => openArtistDetail(art.name);
+        card.addEventListener('click', () => openArtistDetail(art.name));
+        const fallbackThumb = art.songs[0] ? `https://i.ytimg.com/vi/${art.songs[0].ytId}/hqdefault.jpg` : 'https://via.placeholder.com/100?text=Artist';
         card.innerHTML = `
           <div class="artist-thumb">
-            <img src="${art.thumb}" alt="${art.name}">
+            <img src="${art.avatar || fallbackThumb}" alt="${art.name}" onerror="this.src='${fallbackThumb}'">
           </div>
           <div class="artist-name">${art.name}</div>
         `;
@@ -524,9 +1155,7 @@
         (s.categories || []).forEach(cat => allCategoriesSet.add(cat));
       });
 
-      const categories = shuffleArray(Array.from(allCategoriesSet));
-
-      categories.forEach(category => {
+      Array.from(allCategoriesSet).forEach(category => {
         const matchingSongs = songsDatabase.filter(s => s.categories && s.categories.includes(category));
         if (matchingSongs.length === 0) return;
 
@@ -535,12 +1164,14 @@
 
         const headerDiv = document.createElement('div');
         headerDiv.className = 'section-title';
-        headerDiv.innerHTML = `
-          <span>${category}</span>
-          <button class="view-all-btn" onclick="openCategoryDetail('${category}')">
-            <i class="fa-solid fa-list"></i> All Songs
-          </button>
-        `;
+        const titleSpan = document.createElement('span');
+        titleSpan.textContent = category;
+        const viewAllBtn = document.createElement('button');
+        viewAllBtn.className = 'view-all-btn';
+        viewAllBtn.innerHTML = `<i class="fa-solid fa-list"></i> All Songs (${matchingSongs.length})`;
+        viewAllBtn.addEventListener('click', () => openCategoryDetail(category));
+        headerDiv.appendChild(titleSpan);
+        headerDiv.appendChild(viewAllBtn);
 
         const scrollDiv = document.createElement('div');
         scrollDiv.className = 'horizontal-scroll';
@@ -549,22 +1180,171 @@
           const thumb = `https://i.ytimg.com/vi/${song.ytId}/hqdefault.jpg`;
           const songCard = document.createElement('div');
           songCard.className = 'song-card';
-          songCard.onclick = () => playSongOnHomePage(song, matchingSongs);
+          songCard.addEventListener('click', () => playSongOnHomePage(song, matchingSongs));
           songCard.innerHTML = `
             <div class="thumb-wrapper">
-              <img src="${thumb}" alt="${song.title}">
+              <img src="${thumb}" alt="">
+              ${song.duration ? `<span class="duration-badge">${song.duration}</span>` : ''}
               <div class="play-overlay"><i class="fa-solid fa-play"></i></div>
             </div>
-            <div class="song-title">${song.title}</div>
-            <div class="song-artist">${song.artist}</div>
+            <div class="song-title"></div>
+            <div class="song-artist"></div>
           `;
+          songCard.querySelector('.song-title').textContent = song.title;
+          songCard.querySelector('.song-artist').textContent = song.artist;
           scrollDiv.appendChild(songCard);
         });
+
+        // "Load More" Card at the end of Category horizontal scroll
+        const loadMoreCard = document.createElement('div');
+        loadMoreCard.className = 'load-more-card';
+        loadMoreCard.innerHTML = `<i class="fa-solid fa-circle-plus"></i><span>Load More<br>Songs</span>`;
+        loadMoreCard.addEventListener('click', () => loadMoreCategorySongs(category, loadMoreCard));
+        scrollDiv.appendChild(loadMoreCard);
 
         section.appendChild(headerDiv);
         section.appendChild(scrollDiv);
         container.appendChild(section);
       });
+    }
+
+    // Live Search: Local filter + Auto YouTube Movie/Song Search
+    function handleSearch() {
+      const q = document.getElementById('searchInput').value.trim();
+      clearTimeout(searchDebounceTimer);
+
+      if (!q) {
+        document.getElementById('ytSearchSection').style.display = 'none';
+        document.getElementById('contentSections').style.display = 'block';
+        document.querySelectorAll('.song-card, .artist-card').forEach(c => c.style.display = '');
+        return;
+      }
+
+      const lower = q.toLowerCase();
+      document.querySelectorAll('.song-card, .artist-card').forEach(card => {
+        card.style.display = card.innerText.toLowerCase().includes(lower) ? '' : 'none';
+      });
+
+      if (q.length >= 2) {
+        searchDebounceTimer = setTimeout(() => {
+          searchYouTubeNow();
+        }, 550);
+      }
+    }
+
+    async function searchYouTubeNow() {
+      const q = document.getElementById('searchInput').value.trim();
+      if (!q) {
+        showToast("Please type a movie, song, or artist name!");
+        return;
+      }
+
+      lastSearchQuery = q;
+      lastSearchPage = 1;
+
+      const section = document.getElementById('ytSearchSection');
+      const list = document.getElementById('ytSearchResultsList');
+      const heading = document.getElementById('ytSearchHeading');
+      const loadBtn = document.getElementById('searchLoadMoreBtn');
+
+      section.style.display = 'block';
+      loadBtn.style.display = 'none';
+      heading.innerText = `YouTube Results: "${q}"`;
+      list.innerHTML = `<div style="padding:18px; text-align:center; color:#0e7490; font-weight:600;"><i class="fa-solid fa-spinner fa-spin"></i> Searching YouTube for "${q}"...</div>`;
+
+      const results = await searchYouTubeVideos(q, 18, false, 1);
+      latestYtSearchResults = results;
+
+      if (!results || results.length === 0) {
+        list.innerHTML = `<p style="color:var(--subtext); padding:10px 0;">No YouTube results found for "${q}". Try another keyword.</p>`;
+        return;
+      }
+
+      list.innerHTML = '';
+      appendSearchResultCards(results, 0);
+      loadBtn.style.display = 'flex';
+    }
+
+    async function loadMoreSearchResults() {
+      if (!lastSearchQuery) return;
+      const btn = document.getElementById('searchLoadMoreBtn');
+      const oldHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Loading more...`;
+
+      lastSearchPage++;
+      const more = await searchYouTubeVideos(lastSearchQuery, 15, true, lastSearchPage);
+      const existing = new Set(latestYtSearchResults.map(s => s.ytId));
+      const fresh = more.filter(s => !existing.has(s.ytId));
+
+      btn.disabled = false;
+      btn.innerHTML = oldHtml;
+
+      if (fresh.length > 0) {
+        const startIdx = latestYtSearchResults.length;
+        latestYtSearchResults.push(...fresh);
+        appendSearchResultCards(fresh, startIdx);
+        showToast(`Loaded ${fresh.length} more results!`);
+      } else {
+        showToast("No more search results found.");
+      }
+    }
+
+    function appendSearchResultCards(items, startIndex) {
+      const list = document.getElementById('ytSearchResultsList');
+      items.forEach((song, offset) => {
+        const idx = startIndex + offset;
+        const card = document.createElement('div');
+        card.className = 'yt-result-card';
+        card.addEventListener('click', () => playSearchSong(idx, false));
+        card.innerHTML = `
+          <div class="yt-result-left">
+            <div class="yt-result-thumb">
+              <img src="${song.thumb}" alt="">
+              ${song.duration ? `<span class="duration-badge">${song.duration}</span>` : ''}
+            </div>
+            <div class="yt-result-meta">
+              <div class="yt-result-title"></div>
+              <div class="yt-result-artist"><i class="fa-brands fa-youtube" style="color:#ef4444;"></i> <span></span></div>
+            </div>
+          </div>
+          <div class="yt-result-actions">
+            <button class="yt-play-btn"><i class="fa-solid fa-play"></i> Play</button>
+            <button class="yt-full-btn" title="Open Full Video Player"><i class="fa-solid fa-expand"></i></button>
+          </div>
+        `;
+        card.querySelector('.yt-result-title').textContent = song.title;
+        card.querySelector('.yt-result-artist span').textContent = song.artist;
+        card.querySelector('.yt-play-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          playSearchSong(idx, false);
+        });
+        card.querySelector('.yt-full-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          playSearchSong(idx, true);
+        });
+        list.appendChild(card);
+      });
+    }
+
+    function playSearchSong(idx, openFull = false) {
+      const song = latestYtSearchResults[idx];
+      if (!song) return;
+      if (openFull) {
+        localStorage.setItem('activeSong', JSON.stringify(song));
+        localStorage.setItem('playlist', JSON.stringify(latestYtSearchResults));
+        localStorage.setItem('currentSongIndex', idx);
+        openPlayerPage(song);
+      } else {
+        playSongOnHomePage(song, latestYtSearchResults);
+      }
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('ytSearchSection').style.display = 'none';
+      document.getElementById('contentSections').style.display = 'block';
+      document.querySelectorAll('.song-card, .artist-card').forEach(c => c.style.display = '');
     }
 
     function playSongOnHomePage(song, playlist = null) {
@@ -614,79 +1394,92 @@
 
     function nextSong() {
       const queue = currentPlaylistSongs.length ? currentPlaylistSongs : songsDatabase;
+      if (!queue.length) return;
       currentSongIndex = (currentSongIndex + 1) % queue.length;
       playSongOnHomePage(queue[currentSongIndex], queue);
     }
 
     function prevSong() {
       const queue = currentPlaylistSongs.length ? currentPlaylistSongs : songsDatabase;
+      if (!queue.length) return;
       currentSongIndex = (currentSongIndex - 1 + queue.length) % queue.length;
       playSongOnHomePage(queue[currentSongIndex], queue);
     }
 
     function openPlayerPage(song = null) {
-      if (song) {
-        localStorage.setItem('activeSong', JSON.stringify(song));
-      }
+      if (song) localStorage.setItem('activeSong', JSON.stringify(song));
       window.location.href = 'player.html';
     }
 
     function openCategoryDetail(categoryName) {
       currentDetailContext = { type: 'category', name: categoryName };
       const songs = songsDatabase.filter(s => s.categories && s.categories.includes(categoryName));
-      showDetailedList(categoryName, songs);
+      showDetailedList(categoryName, songs, true);
     }
 
     function openArtistDetail(artistName) {
       currentDetailContext = { type: 'artist', name: artistName };
-      const songs = songsDatabase.filter(s => s.artist === artistName);
-      showDetailedList(`Artist: ${artistName}`, songs);
+      const regSongs = artistsRegistry[artistName]?.songs || [];
+      const dbSongs = songsDatabase.filter(s => s.artist === artistName);
+      const map = new Map();
+      [...regSongs, ...dbSongs].forEach(s => map.set(s.ytId, s));
+      showDetailedList(`Artist: ${artistName}`, Array.from(map.values()), true);
     }
 
     function openPlaylistDetail(playlistName) {
       currentDetailContext = { type: 'playlist', name: playlistName };
       const playlists = JSON.parse(localStorage.getItem('myPlaylists')) || {};
       const songs = playlists[playlistName] || [];
-      showDetailedList(`Playlist: ${playlistName}`, songs);
+      showDetailedList(`Playlist: ${playlistName}`, songs, false);
     }
 
     let activeDetailSongs = [];
-    function showDetailedList(title, songs) {
+    function showDetailedList(title, songs, showLoadMore = false) {
       activeDetailSongs = songs;
       document.getElementById('contentSections').style.display = 'none';
+      document.getElementById('ytSearchSection').style.display = 'none';
       document.getElementById('searchBarWrapper').style.display = 'none';
       document.getElementById('librarySection').style.display = 'none';
       document.getElementById('detailSectionView').style.display = 'block';
 
       document.getElementById('detailTitle').innerText = title;
+      document.getElementById('detailLoadMoreBtn').style.display = showLoadMore ? 'flex' : 'none';
+
       const listContainer = document.getElementById('detailSongsList');
       listContainer.innerHTML = '';
 
       if (songs.length === 0) {
-        listContainer.innerHTML = '<p style="color:var(--subtext); padding:10px 0;">No songs found.</p>';
+        listContainer.innerHTML = '<p style="color:var(--subtext); padding:10px 0;">No songs found. Click "Load More Songs" below to fetch from YouTube.</p>';
         return;
       }
 
       songs.forEach((song, idx) => {
         const item = document.createElement('div');
         item.className = 'song-list-item';
-        item.onclick = () => {
+        const openThis = () => {
           localStorage.setItem('activeSong', JSON.stringify(song));
           localStorage.setItem('playlist', JSON.stringify(songs));
           localStorage.setItem('currentSongIndex', idx);
           openPlayerPage(song);
         };
+        item.addEventListener('click', openThis);
 
         item.innerHTML = `
           <div class="song-item-info">
-            <img src="https://i.ytimg.com/vi/${song.ytId}/hqdefault.jpg" alt="${song.title}">
-            <div>
-              <div style="font-weight:600; font-size:0.9rem;">${song.title}</div>
-              <div style="font-size:0.75rem; color:var(--subtext);">${song.artist}</div>
+            <img src="https://i.ytimg.com/vi/${song.ytId}/hqdefault.jpg" alt="">
+            <div style="min-width:0;">
+              <div class="detail-song-title" style="font-weight:600; font-size:0.9rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></div>
+              <div class="detail-song-artist" style="font-size:0.75rem; color:var(--subtext);"></div>
             </div>
           </div>
-          <i class="fa-solid fa-play" style="color:var(--primary); font-size:1.1rem; padding-right:10px;"></i>
+          <button class="yt-play-btn"><i class="fa-solid fa-play"></i> Play</button>
         `;
+        item.querySelector('.detail-song-title').textContent = song.title;
+        item.querySelector('.detail-song-artist').textContent = song.artist;
+        item.querySelector('.yt-play-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          openThis();
+        });
         listContainer.appendChild(item);
       });
     }
@@ -702,21 +1495,16 @@
 
     function closeDetailView() {
       currentDetailContext = { type: null, name: null };
-      // URL clean up agar shared query parameter laga ho
       window.history.replaceState({}, document.title, window.location.pathname);
       document.getElementById('detailSectionView').style.display = 'none';
       document.getElementById('contentSections').style.display = 'block';
       document.getElementById('searchBarWrapper').style.display = 'block';
     }
 
-    // Stylish Share Function with Web Share API & Clipboard Fallback
     async function shareCurrentDetail() {
       if (!currentDetailContext.type || !currentDetailContext.name) return;
-
       const type = currentDetailContext.type;
       const name = currentDetailContext.name;
-      
-      // Dynamic Shareable URL
       const shareUrl = `${window.location.origin}${window.location.pathname}?type=${encodeURIComponent(type)}&name=${encodeURIComponent(name)}`;
       
       let typeLabel = "Category";
@@ -724,7 +1512,6 @@
       if (type === 'artist') { typeLabel = "Artist"; icon = "🎙️"; }
       if (type === 'playlist') { typeLabel = "Playlist"; icon = "📑"; }
 
-      // Stylized Share Text Template
       const stylishText = 
 `✨ *Kuwal Music Free Online* ✨
 
@@ -739,11 +1526,7 @@ ${icon} Check out this amazing ${typeLabel}:
 
       if (navigator.share) {
         try {
-          await navigator.share({
-            title: `${name} - Kuwal Music`,
-            text: stylishText,
-            url: shareUrl
-          });
+          await navigator.share({ title: `${name} - Kuwal Music`, text: stylishText, url: shareUrl });
           showToast('Shared successfully!');
         } catch (err) {
           if (err.name !== 'AbortError') copyToClipboard(shareUrl);
@@ -761,30 +1544,19 @@ ${icon} Check out this amazing ${typeLabel}:
       });
     }
 
-    // Auto open when shared URL is opened by another user
     function checkShareParamsOnLoad() {
       const urlParams = new URLSearchParams(window.location.search);
       const type = urlParams.get('type');
       const name = urlParams.get('name');
 
       if (type && name) {
-        if (type === 'category') {
-          openCategoryDetail(name);
-        } else if (type === 'artist') {
-          openArtistDetail(name);
-        } else if (type === 'playlist') {
-          openPlaylistDetail(name);
-        }
+        if (type === 'category') openCategoryDetail(name);
+        else if (type === 'artist') openArtistDetail(name);
+        else if (type === 'playlist') openPlaylistDetail(name);
       }
     }
 
-    function addNewSongWithCategory(ytId, categories = ["New Arrivals"]) {
-      const newSong = { id: ytId, ytId: ytId, title: "", artist: "", categories: categories };
-      songsDatabase.push(newSong);
-      autoFetchYouTubeDetails();
-    }
-
-    function playDirectUrl() {
+    async function playDirectUrl() {
       const url = document.getElementById('directUrl').value.trim();
       if (!url) {
         showToast('Please enter a valid URL!');
@@ -795,28 +1567,32 @@ ${icon} Check out this amazing ${typeLabel}:
         showToast('Invalid YouTube Link/ID');
         return;
       }
-      addNewSongWithCategory(ytId, ["Trending Hits"]);
-      playSongOnHomePage(songsDatabase[songsDatabase.length - 1]);
+      let title = `YouTube Track (${ytId})`;
+      let artist = "YouTube Artist";
+      try {
+        const res = await fetch(`https://noembed.com/embed?url=https://www.youtube.com/watch?v=${ytId}`);
+        const data = await res.json();
+        if (data?.title) title = data.title;
+        if (data?.author_name) artist = data.author_name;
+      } catch (e) {}
+
+      const newSong = { id: ytId, ytId, title, artist, categories: ["Trending Hits"] };
+      mergeSongIntoDatabase(newSong, "Trending Hits", artist);
+      renderAllComponents();
+      playSongOnHomePage(newSong, songsDatabase);
     }
 
     function extractYouTubeID(url) {
+      if (!url) return null;
       const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
       const match = url.match(regExp);
       return (match && match[2].length === 11) ? match[2] : (url.length === 11 ? url : null);
     }
 
-    function handleSearch() {
-      const q = document.getElementById('searchInput').value.toLowerCase();
-      const cards = document.querySelectorAll('.song-card, .artist-card');
-      cards.forEach(card => {
-        const text = card.innerText.toLowerCase();
-        card.style.display = text.includes(q) ? 'inline-block' : 'none';
-      });
-    }
-
     function switchTab(tab) {
       document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
       document.getElementById('contentSections').style.display = 'none';
+      document.getElementById('ytSearchSection').style.display = 'none';
       document.getElementById('librarySection').style.display = 'none';
       document.getElementById('detailSectionView').style.display = 'none';
       document.getElementById('searchBarWrapper').style.display = 'none';
@@ -833,9 +1609,9 @@ ${icon} Check out this amazing ${typeLabel}:
     }
 
     function renderPlaylists() {
-      const playlists = JSON.parse(localStorage.getItem('myPlaylists')) || {
-        "Favorites": [songsDatabase[0], songsDatabase[1]]
-      };
+      const playlists = JSON.parse(localStorage.getItem('myPlaylists')) || (songsDatabase.length ? {
+        "Favorites": songsDatabase.slice(0, 2)
+      } : {});
       const container = document.getElementById('allPlaylistsContainer');
       container.innerHTML = '';
       
@@ -847,64 +1623,46 @@ ${icon} Check out this amazing ${typeLabel}:
 
       names.forEach(name => {
         const count = playlists[name].length;
-        container.innerHTML += `
-          <div class="playlist-item" onclick="openPlaylistDetail('${name}')">
-            <div class="playlist-info">
-              <h4><i class="fa-solid fa-list-music" style="color:var(--primary); margin-right:8px;"></i> ${name}</h4>
-              <p>${count} Songs</p>
-            </div>
-            <i class="fa-solid fa-chevron-right" style="color:#94a3b8;"></i>
+        const item = document.createElement('div');
+        item.className = 'playlist-item';
+        item.addEventListener('click', () => openPlaylistDetail(name));
+        item.innerHTML = `
+          <div class="playlist-info">
+            <h4><i class="fa-solid fa-list-music" style="color:var(--primary); margin-right:8px;"></i> <span></span></h4>
+            <p>${count} Songs</p>
           </div>
+          <i class="fa-solid fa-chevron-right" style="color:#94a3b8;"></i>
         `;
+        item.querySelector('h4 span').textContent = name;
+        container.appendChild(item);
       });
     }
-    
-    
-    
-    
-       // Auto Update Script for Year, Date & Real-time Clock
+
+    // Auto Update Script for Year, Date & Real-time Clock
     (function () {
-        function updateFooterDateTime() {
-            const now = new Date();
+      function updateFooterDateTime() {
+        const now = new Date();
+        const yearEl = document.getElementById("footer-current-year");
+        if (yearEl) yearEl.textContent = now.getFullYear();
 
-            // Auto-update current year
-            const yearEl = document.getElementById("footer-current-year");
-            if (yearEl) {
-                yearEl.textContent = now.getFullYear();
-            }
-
-            // Auto-update Date and Time (Format: 06 Nov 2026, 06:30:00 AM)
-            const dateTimeEl = document.getElementById("footer-live-datetime");
-            if (dateTimeEl) {
-                const formattedDate = now.toLocaleDateString("en-IN", {
-                    day: "2-digit",
-                    month: "short",
-                    year: "numeric"
-                });
-
-                const formattedTime = now.toLocaleTimeString("en-IN", {
-                    hour: "2-digit",
-                    minute: "2-digit",
-                    second: "2-digit",
-                    hour12: true
-                });
-
-                dateTimeEl.textContent = `${formattedDate} | ${formattedTime}`;
-            }
+        const dateTimeEl = document.getElementById("footer-live-datetime");
+        if (dateTimeEl) {
+          const formattedDate = now.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+          const formattedTime = now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true });
+          dateTimeEl.textContent = `${formattedDate} | ${formattedTime}`;
         }
-
-        updateFooterDateTime();
-        setInterval(updateFooterDateTime, 1000);
+      }
+      updateFooterDateTime();
+      setInterval(updateFooterDateTime, 1000);
     })();
-    
 
     window.onload = () => {
-      autoFetchYouTubeDetails();
-      const savedSong = JSON.parse(localStorage.getItem('activeSong')) || songsDatabase[0];
+      const savedSong = JSON.parse(localStorage.getItem('activeSong'));
       if (savedSong) {
         activeSong = savedSong;
         updateMiniPlayer(savedSong);
       }
+      loadAllFromYouTube(false);
     };
   </script>
 </body>

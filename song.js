@@ -1,3 +1,60 @@
+// Optional: Yahan sirf Google YouTube Data API v3 Key ("AIza..." se start hone wali) hi daalein.
+// Aapki purani value ("...apps.googleusercontent.com") OAuth Client ID thi, isliye agar real API key na ho to ise khali "" chhod dein.
+window.YOUTUBE_API_KEY = "1069859940263-26einsknmnsu5f48n11t0ki9j9m311b8.apps.googleusercontent.com";
+
+// Top Artists: Channel ID ya @handle daalein.
+// Artist ki Profile Image, Name aur saare Songs YouTube se automatically update honge.
+window.artistChannels = [
+  {
+    channelId: "UCxcsKK4pCeDNPgsmsQ44SFg",
+    artistName: "Kavita Cassette",
+    category: "Meena Geet"
+  },
+  {
+    handle: "@tseries",
+    channelId: "UCq-Fj5jknLsUf-MWSy4_brA",
+    artistName: "T-Series",
+    category: "Bollywood Hits"
+  },
+  {
+    handle: "@SonyMusicIndia",
+    channelId: "UC56gTxNs4f9xZ7Pa2i5xNzg",
+    artistName: "Sony Music India",
+    category: "Romantic Hits"
+  },
+  {
+    handle: "@ZeeMusicCompany",
+    channelId: "UCFFbwnve3yF62-tVXkTyHqg",
+    artistName: "Zee Music Company",
+    category: "Trending Hits"
+  }
+];
+
+// Auto Categories: Har category ke songs, thumbnails aur titles YouTube se automatically update honge.
+window.autoCategories = [
+  {
+    name: "Trending Hits",
+    query: "latest hindi hit songs 2026"
+  },
+  {
+    name: "Bollywood Hits",
+    query: "bollywood superhit video songs"
+  },
+  {
+    name: "Meena Geet",
+    query: "new meena geet song"
+  },
+  {
+    name: "Romantic Hits",
+    query: "best romantic hindi songs"
+  },
+  {
+    name: "Movie Songs",
+    query: "new hindi movie songs"
+  }
+];
+
+
 // Kuwal Music Songs Database
 window.songsDatabase = [
       { id: "fSUdV70myUw", title: "", artist: "", type: "yt", ytId: "fSUdV70myUw", categories: ["singer Vishnu Kuagoan", "Meena Geet"] },
@@ -20,6 +77,7 @@ window.songsDatabase = [
     
     
 // Yahan UC ID ya direct @handle add kar sakte hain
+/*
 window.artistChannels = [
   {
     channelId: "UCxcsKK4pCeDNPgsmsQ44SFg", // Kavita Cassette Channel ID
@@ -37,3 +95,7 @@ window.artistChannels = [
     category: "Meena Geet"
   }
 ];
+*/
+
+// Optional: Manual songs agar alag se kuch add karna chahein
+// window.songsDatabase = [];
