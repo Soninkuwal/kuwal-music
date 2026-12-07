@@ -44,7 +44,16 @@
     }
     .brand { display: flex; align-items: center; gap: 10px; font-size: 1.25rem; font-weight: 700; color: #111; }
     .brand a { display: flex; align-items: center; text-decoration: none; }
-    .brand img { height: 44px; width: 44px; object-fit: contain; }
+    /* .brand img { height: 44px; width: 44px; object-fit: contain; } */
+    .logo {
+    width: 70px;
+    height: 80px;
+    object-fit: contain;
+    display: block;
+    border: none;
+    background: transparent;
+}
+
     .sync-btn {
       background: #f1f5f9; border: 1px solid #cbd5e1; color: #0f172a;
       padding: 6px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 600;
@@ -284,9 +293,18 @@
   <header>
     <div class="brand">
       <a href="index.html" aria-label="Kuwal Music Home">
-        <img src="logo.png" alt="Kuwal Music Logo" onerror="this.src='https://via.placeholder.com/48?text=KM'">
+       <!-- <img src="logo.png" alt="Kuwal Music Logo" onerror="this.src='https://via.placeholder.com/48?text=KM'"> 
       </a>
-      <span>Kuwal Music</span>
+      <span>Kuwal Music</span> -->
+    <video
+    src="https://hugh.cdn.rumble.cloud/video/fwe2/d5/s8/2/I/l/O/l/IlOlB.baa.mp4"
+    class="logo"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="auto">
+        </video>
     </div>
     <button class="sync-btn" onclick="forceRefreshFromYouTube()" title="Update latest songs & images from YouTube">
       <i class="fa-solid fa-rotate" id="syncIcon"></i> Sync YT
